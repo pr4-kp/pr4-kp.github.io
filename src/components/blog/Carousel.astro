@@ -1,0 +1,20 @@
+---
+// Port of layouts/shortcodes/carousel.html (items="1" height="100" unit="%" duration="7000").
+import { CAROUSEL } from '../../site';
+interface Props { id?: number; items?: number; height?: string; duration?: number }
+const { id = 1, items = 1, height = '100%', duration = 7000 } = Astro.props;
+---
+<div id={`carousel${id}`} class="carousel" duration={String(duration)}>
+  <ul>
+    {CAROUSEL.map((image, i) => (
+      <li id={`c${id}_slide${i + 1}`} style={`min-width: calc(100%/${items}); padding-bottom: ${height};`}>
+        <img src={image} alt="" /><div><div></div></div>
+      </li>
+    ))}
+  </ul>
+  <ol>
+    {CAROUSEL.map((_, i) => <li><a href={`#c${id}_slide${i + 1}`}></a></li>)}
+  </ol>
+  <div class="prev">&lsaquo;</div>
+  <div class="next">&rsaquo;</div>
+</div>

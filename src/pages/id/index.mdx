@@ -1,0 +1,54 @@
+---
+layout: ../../layouts/HomeLayout.astro
+title: Pramana Saldin
+description: Pramana Saldin, mahasiswa PhD matematika di UC Berkeley.
+math: true
+lang: id
+---
+
+import Papers from '../../components/home/Papers.astro';
+import Teaching from '../../components/home/Teaching.astro';
+import CvLink from '../../components/home/CvLink.astro';
+import LangSwitch from '../../components/home/LangSwitch.astro';
+
+{/*
+  Indonesian version of the home page (pr4-kp.github.io/id/). The English one is src/pages/index.mdx.
+  Same components as there; <Papers /> and <Teaching /> take a `title` for the heading.
+  The paper list itself and the course names stay in English.
+*/}
+
+<LangSwitch current="id" />
+
+# Pramana Saldin <img class="name-flower" src="/img/flower.jpg" alt="Cherry Blossom in Taipei" width="60" height="60" />
+
+Mahasiswa PhD, Departemen Matematika, [UC Berkeley](https://math.berkeley.edu/)
+
+<CvLink />[Blog](/blog/) · <a href="https://mathstodon.xyz/@pramana" rel="me">Mathstodon</a> · [GitHub](https://github.com/pr4-kp/) 
+
+Email: `[lastname] [at] math [dot] berkeley [dot] edu`
+
+## Pengantar
+
+Saya mahasiswa PhD matematika di [UC Berkeley](https://math.berkeley.edu/). Minat penelitian saya dalam aljabar dan sistem dinamis. Sebelum saya berada di Berkeley, mendapatkan gelar B.S. Matematika dari [UW–Madison](https://www.wisc.edu/).
+
+<Papers title="Makalah" />
+
+<Teaching title="Pengajaran" />
+
+## Pendidikan
+
+- Ph.D. Matematika, University of California, Berkeley (sedang belajar)
+- B.S. Matematika, University of Wisconsin–Madison
+- Sertifikat dalam Ilmu Komputer, University of Wisconsin–Madison, 2022-2026
+- Satu Semester Studi di Luar Negeri, National University of Singapore
+
+## Penghargaan
+
+- 2025: [Barry M. Goldwater Scholarship](https://goldwaterscholarship.gov/)
+
+## Presentasi dan catatan
+
+- Catatan (ekspositori) dari mata kuliah yang saya ambil dan presentasi yang saya berikan (dalam Bahasa Inggris) tersedia di [blog saya](/blog/notes/)
+
+
+Saya sedang coba berlatih BI disini \>.\<. Mohon beritahu saya jika ada penerjemahan yang kurang baik. Terima kasih. 🙇

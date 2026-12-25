@@ -1,0 +1,29 @@
+---
+// "English · Bahasa Indonesia" links between the two versions of the home page.
+// The current language is shown as plain text, the other as a link.
+interface Props {
+  current: "en" | "id";
+}
+const { current } = Astro.props;
+const langs = [
+  { code: "en", name: "EN", href: "/" },
+  { code: "id", name: "BI", href: "/id/" },
+  // { code: "ta", name: "தமிழ்", href: "/ta/" },
+  // { code: "si", name: "සිංහල", href: "/si/" },
+];
+---
+
+<p class="lang-switch">
+  {langs.map((l, i) => (
+    <>
+      {i > 0 && " · "}
+      {l.code === current ? (
+        <span lang={l.code}>{l.name}</span>
+      ) : (
+        <a href={l.href} hreflang={l.code} lang={l.code}>
+          {l.name}
+        </a>
+      )}
+    </>
+  ))}
+</p>

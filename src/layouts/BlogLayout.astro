@@ -1,0 +1,79 @@
+---
+// Port of the Archie theme's baseof.html + header.html + head.html + footer.html.
+import '../styles/fonts.css';
+import '../styles/main.css';
+import '../styles/carousel.css';
+import '../styles/blog-extra.css';
+import darkCss from '../styles/dark.css?url';
+import Katex from '../components/Katex.astro';
+import Favicon from '../components/Favicon.astro';
+import { BLOG } from '../site';
+
+interface Props {
+  title?: string; // page title; omit on the blog's front page
+  description?: string;
+  math?: boolean;
+  type?: 'website' | 'article';
+}
+const { title, description = 'Math, research and other things by Pramana Saldin.', math = false, type = 'website' } = Astro.props;
+const fullTitle = title ? `${title} - ${BLOG.title}` : `${BLOG.title} | Home`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta name="google-site-verification" content="NqeNq4Fv5GSCvmbSVpNiquNu_jSZzfjMUc-eTSHC47w" />
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>{fullTitle}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <Favicon />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={title ?? BLOG.title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <link rel="alternate" type="application/rss+xml" href="/blog/index.xml" title={BLOG.title} />
+    <script is:inline src="/js/feather.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&family=Inconsolata:wght@200;300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline src="/js/carousel.js"></script>
+    {math && <Katex />}
+  </head>
+  <body>
+    {/* Must come after the bundled theme CSS (which Astro puts at the end of <head>) so it overrides it. */}
+    <link id="darkModeStyle" rel="stylesheet" type="text/css" href={darkCss} disabled />
+    <div class="content">
+      <header>
+        <div class="main">
+          <a href="/blog/">{BLOG.title}</a>
+        </div>
+        <nav>
+          {BLOG.menu.map((item) => <a href={item.url}>{item.name}</a>)}
+          | <span id="dark-mode-toggle" onclick="toggleTheme()"></span>
+          <script is:inline src="/js/themetoggle.js"></script>
+        </nav>
+      </header>
+
+      <slot />
+
+      <footer>
+        <div style="display:flex">
+          {BLOG.social.map((s) => (
+            <a class="soc" href={s.url} rel="me" title={s.name}><i data-feather={s.icon}></i></a>
+          ))}
+        </div>
+        <div class="footer-info">
+          | {new Date().getFullYear()} <a href="/">{BLOG.copyright}</a> | <a href="https://github.com/athul/archie">Archie Theme</a> | Built with <a href="https://astro.build">Astro</a>
+        </div>
+      </footer>
+      <script is:inline>feather.replace();</script>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,22 @@
+---
+import { getEntry, render } from 'astro:content';
+import BlogLayout from '../../layouts/BlogLayout.astro';
+import Carousel from '../../components/blog/Carousel.astro';
+import PostSummaries from '../../components/blog/PostSummaries.astro';
+import { getPosts } from '../../posts';
+import { BLOG } from '../../site';
+
+const about = await getEntry('pages', 'about');
+const { Content: About } = await render(about!);
+const posts = (await getPosts()).filter((p) => !p.data.hidden);
+const pageCount = Math.ceil(posts.length / BLOG.pageSize);
+---
+<BlogLayout math>
+  <main class="list">
+    <div class="site-description">
+      <Carousel />
+      <About />
+    </div>
+    <PostSummaries posts={posts.slice(0, BLOG.pageSize)} nextUrl={pageCount > 1 ? '/blog/page/2/' : undefined} />
+  </main>
+</BlogLayout>

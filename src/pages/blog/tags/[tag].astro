@@ -1,0 +1,24 @@
+---
+import BlogLayout from '../../../layouts/BlogLayout.astro';
+import PostList from '../../../components/blog/PostList.astro';
+import { getPosts } from '../../../posts';
+import { urlize } from '../../../site';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  const byTag = new Map<string, { name: string; posts: typeof posts }>();
+  for (const post of posts) {
+    for (const name of post.data.tags) {
+      const key = urlize(name);
+      if (!byTag.has(key)) byTag.set(key, { name, posts: [] });
+      byTag.get(key)!.posts.push(post);
+    }
+  }
+  return [...byTag.entries()].map(([tag, { name, posts }]) => ({ params: { tag }, props: { name, posts } }));
+}
+const { name, posts } = Astro.props;
+---
+<BlogLayout title={name}>
+  <h1>Entries tagged - "{name}"</h1>
+  <PostList posts={posts} />
+</BlogLayout>

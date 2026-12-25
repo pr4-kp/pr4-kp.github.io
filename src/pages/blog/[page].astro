@@ -1,0 +1,27 @@
+---
+// Standalone pages: /blog/about/, /blog/research/, /blog/notes/, ...
+import { getCollection, render } from 'astro:content';
+import BlogLayout from '../../layouts/BlogLayout.astro';
+import Carousel from '../../components/blog/Carousel.astro';
+
+export async function getStaticPaths() {
+  const pages = await getCollection('pages');
+  return pages.map((page) => ({ params: { page: page.id }, props: { page } }));
+}
+const { page } = Astro.props;
+const { Content } = await render(page);
+const { title, description, math } = page.data;
+---
+<BlogLayout title={title} description={description} math={math}>
+  <main>
+    <article>
+      <div class="title">
+        <h1 class="title">{title}</h1>
+      </div>
+      <section class="body">
+        {page.id === 'about' && <Carousel />}
+        <Content />
+      </section>
+    </article>
+  </main>
+</BlogLayout>

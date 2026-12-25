@@ -1,19 +1,17 @@
 # Ignore Mac system files
-.DS_store
+.DS_Store
 
-# Generated files by hugo
-/public/
-/resources/_gen/
-/assets/jsconfig.json
-hugo_stats.json
+# Astro build output and caches
+/dist/
+/.astro/
+node_modules/
 
-# Executable may be added to repository
-hugo.exe
-hugo.darwin
-hugo.linux
+# environment variables
+.env
+.env.production
 
-# Temporary lock file while building
-/.hugo_build.lock
+# logs
+npm-debug.log*
 
 # LTex spellcheck
 .vscode

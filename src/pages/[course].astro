@@ -1,0 +1,27 @@
+---
+// Course pages: one per file in src/content/teaching/, e.g. /math54-2027sp/
+import { getCollection, render } from 'astro:content';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import '../styles/course.css';
+
+export async function getStaticPaths() {
+  const courses = await getCollection('teaching');
+  return courses.map((course) => ({ params: { course: course.id }, props: { course } }));
+}
+const { course } = Astro.props;
+const { Content } = await render(course);
+const { title, course: code, term, role, institution, description, math, links } = course.data;
+---
+<SiteLayout title={`${code} (${term})`} description={description ?? `${role} page for ${title}, ${term}, ${institution}.`} math={math}>
+  <p><a href="/">Pramana Saldin</a> / Teaching</p>
+  <header>
+    <h1>{title}</h1>
+    <p>{term} · {institution} · {role}: Pramana Saldin</p>
+    {links.length > 0 && (
+      <p>{links.map((l, i) => <>{i > 0 && ' · '}<a href={l.href}>{l.label}</a></>)}</p>
+    )}
+  </header>
+  <main>
+    <Content />
+  </main>
+</SiteLayout>

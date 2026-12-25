@@ -1,0 +1,18 @@
+---
+// One line per course file in src/content/teaching/.
+// Pass `title` to change the heading, e.g. <Teaching title="Pengajaran" />.
+import { getCollection } from 'astro:content';
+interface Props { title?: string }
+const { title = 'Teaching' } = Astro.props;
+const courses = await getCollection('teaching');
+---
+{courses.length > 0 && (
+  <section id="teaching">
+    <h2>{title}</h2>
+    <ul>
+      {courses.map((c) => (
+        <li>{c.data.term}: {c.data.role}, <a href={`/${c.id}/`}>{c.data.title}</a>, {c.data.institution}</li>
+      ))}
+    </ul>
+  </section>
+)}

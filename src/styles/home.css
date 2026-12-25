@@ -1,0 +1,66 @@
+/* Styles for the home page (src/pages/index.astro) only. Kept minimal on purpose. */
+
+/* Heading font: Comico by Indian Type Foundry, loaded from Fontshare (https://www.fontshare.com/fonts/comico).
+   Only a regular (400) weight exists. The @import has to stay at the top of this file. */
+@import url("https://api.fontshare.com/v2/css?f[]=comico@400&display=swap");
+
+/* Body font: Plus Jakarta Sans by Tokotype (SIL Open Font License, see public/fonts/plus-jakarta-sans/OFL.txt).
+   Variable fonts: any weight from 200 to 800. */
+@font-face {
+    font-family: "Plus Jakarta Sans";
+    src: url("/fonts/plus-jakarta-sans/PlusJakartaSans-Variable.woff2") format("woff2");
+    font-weight: 200 800;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
+    --primary-bg-color: #D2D5D9;
+    --primary-text-color: #262522; /* blooming flower in Taipei */
+    --hovercolor: #59343E;
+}
+
+@font-face {
+    font-family: "Plus Jakarta Sans";
+    src: url("/fonts/plus-jakarta-sans/PlusJakartaSans-VariableItalic.woff2") format("woff2");
+    font-weight: 200 800;
+    font-style: italic;
+    font-display: swap;
+}
+
+body {
+    margin: 3em;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-weight: 400;
+    color: var(--primary-text-color);
+    background-color: var(--primary-bg-color);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-weight: 800;
+    font-kerning: normal;
+    color: var(--primary-text-color);
+}
+
+a {
+    color: var(--primary-text-color);
+    transition: 0.2s linear;
+}
+
+a:hover,
+#dark-mode-toggle:hover {
+    /* background-color: var(--hovercolor); */
+    color: var(--hovercolor);
+    cursor: pointer;
+    border-color: var(--hovercolor);
+}
+/* The flower photo next to the name (public/img/flower.jpg). */
+.name-flower {
+    height: 1em; /* the font size of the name */
+    width: auto;
+    vertical-align: baseline; /* bottom of the photo sits on the bottom of the letters */
+}

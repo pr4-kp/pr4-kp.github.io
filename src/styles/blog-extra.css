@@ -1,0 +1,71 @@
+/*
+ * Small additions needed after moving from Hugo to Astro.
+ * Everything else in main.css / dark.css is the Archie theme as it was.
+ */
+
+/* Footnotes: Astro renders them as <section class="footnotes"> with a
+   screen-reader-only heading, where Hugo used <div class="footnotes"><hr>. */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+section.footnotes {
+    border-top: 3px dotted var(--bordercl);
+    margin-top: 2em;
+}
+
+a[data-footnote-ref] {
+    vertical-align: super;
+    font-size: 0.8em;
+}
+
+/* Code blocks: Shiki puts the language on <pre data-language>, Hugo put it on
+   <code class="language-*"> inside <div class="highlight">. Same labels. */
+pre.astro-code {
+    position: relative;
+}
+
+pre.astro-code[data-language]:not([data-language="plaintext"])::before {
+    background: black;
+    border-radius: 0 0 0.25rem 0.25rem;
+    color: white;
+    content: attr(data-language);
+    font-size: 12px;
+    letter-spacing: 0.025rem;
+    padding: 0.1rem 0.5rem;
+    position: absolute;
+    right: 1rem;
+    text-align: right;
+    text-transform: uppercase;
+    top: 0;
+}
+
+pre.astro-code[data-language="javascript"]::before,
+pre.astro-code[data-language="js"]::before { content: "js"; background: #f7df1e; color: black; }
+pre.astro-code[data-language*="yml"]::before,
+pre.astro-code[data-language*="yaml"]::before { content: "yaml"; background: #f71e6a; color: white; }
+pre.astro-code[data-language*="shell"]::before,
+pre.astro-code[data-language*="bash"]::before,
+pre.astro-code[data-language="sh"]::before { content: "shell"; background: green; color: white; }
+pre.astro-code[data-language*="json"]::before { content: "json"; background: dodgerblue; color: #000000; }
+pre.astro-code[data-language*="python"]::before,
+pre.astro-code[data-language="py"]::before { content: "py"; background: blue; color: yellow; }
+pre.astro-code[data-language*="css"]::before { content: "css"; background: cyan; color: black; }
+pre.astro-code[data-language="go"]::before { content: "Go"; background: cyan; color: royalblue; }
+pre.astro-code[data-language="md"]::before,
+pre.astro-code[data-language="markdown"]::before { content: "Markdown"; background: royalblue; color: whitesmoke; }
+
+/* Hugo wrapped the carousel and the about text in one <p>. */
+.site-description::after {
+    content: "";
+    display: block;
+    clear: both;
+}

@@ -1,0 +1,10 @@
+---
+// Layout for src/pages/index.mdx and src/pages/id/index.mdx: the shared shell plus the home page's own stylesheet.
+// (A CSS import written inside the .mdx file itself doesn't get bundled, so it lives here.)
+import SiteLayout from './SiteLayout.astro';
+import '../styles/home.css';
+const { frontmatter } = Astro.props;
+---
+<SiteLayout title={frontmatter.title} description={frontmatter.description} math={frontmatter.math} lang={frontmatter.lang}>
+  <slot />
+</SiteLayout>

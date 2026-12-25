@@ -1,0 +1,14 @@
+---
+// "All articles" style list (was _default/list.html and term.html).
+import type { CollectionEntry } from 'astro:content';
+import { formatDate } from '../../site';
+interface Props { posts: CollectionEntry<'posts'>[] }
+const { posts } = Astro.props;
+---
+<ul class="posts">
+  {posts.map((post) => (
+    <li class="post">
+      <a href={`/blog/posts/${post.id}/`}>{post.data.title}</a> <span class="meta">{formatDate(post.data.date)}{post.data.draft && <span class="draft-label">DRAFT</span>}</span>
+    </li>
+  ))}
+</ul>

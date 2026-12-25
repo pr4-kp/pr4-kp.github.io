@@ -1,0 +1,29 @@
+---
+// /blog/page/2/, /blog/page/3/, ... (page 1 is /blog/)
+import BlogLayout from '../../../layouts/BlogLayout.astro';
+import PostSummaries from '../../../components/blog/PostSummaries.astro';
+import { getPosts } from '../../../posts';
+import { BLOG } from '../../../site';
+
+export async function getStaticPaths() {
+  const posts = (await getPosts()).filter((p) => !p.data.hidden);
+  const pageCount = Math.ceil(posts.length / BLOG.pageSize);
+  return Array.from({ length: Math.max(0, pageCount - 1) }, (_, i) => {
+    const page = i + 2;
+    return {
+      params: { page: String(page) },
+      props: {
+        posts: posts.slice((page - 1) * BLOG.pageSize, page * BLOG.pageSize),
+        prevUrl: page === 2 ? '/blog/' : `/blog/page/${page - 1}/`,
+        nextUrl: page < pageCount ? `/blog/page/${page + 1}/` : undefined,
+      },
+    };
+  });
+}
+const { posts, prevUrl, nextUrl } = Astro.props;
+---
+<BlogLayout math>
+  <main class="list">
+    <PostSummaries posts={posts} prevUrl={prevUrl} nextUrl={nextUrl} />
+  </main>
+</BlogLayout>

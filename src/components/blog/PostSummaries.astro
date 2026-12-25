@@ -1,0 +1,34 @@
+---
+// The post list on the blog's front page (was themes/archie/layouts/index.html).
+import type { CollectionEntry } from 'astro:content';
+import { formatDate, readingTime } from '../../site';
+interface Props {
+  posts: CollectionEntry<'posts'>[];
+  prevUrl?: string;
+  nextUrl?: string;
+}
+const { posts, prevUrl, nextUrl } = Astro.props;
+---
+{posts.map((post) => (
+  <section class="list-item">
+    <h1 class="title" style="display: inline">
+      <a href={`/blog/posts/${post.id}/`}>{post.data.title}</a>
+    </h1>
+    <time>
+      {formatDate(post.data.date)}{post.data.draft && <span class="draft-label">DRAFT</span>}<br />{readingTime(post.body)} Minutes
+    </time>
+    <br />
+    <div class="description">{post.data.description}</div>
+    <a class="readmore" href={`/blog/posts/${post.id}/`}>Read more ⟶</a>
+  </section>
+))}
+{(prevUrl || nextUrl) && (
+  <ul class="pagination">
+    <span class="page-item page-prev">
+      {prevUrl && <a href={prevUrl} class="page-link" aria-label="Previous"><span aria-hidden="true">← Prev</span></a>}
+    </span>
+    <span class="page-item page-next">
+      {nextUrl && <a href={nextUrl} class="page-link" aria-label="Next"><span aria-hidden="true">Next →</span></a>}
+    </span>
+  </ul>
+)}
