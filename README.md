@@ -41,12 +41,7 @@ npm run build    # writes the site to dist/
   `src/content/pages/research.md` (also used for `/blog/research/`), `<Teaching />` lists the course files,
   and `<CvLink />` links to `public/cv.pdf` once that file exists. In MDX, `{` and `}` start JavaScript,
   so write `\{` and `\}` for literal braces, in math too.
-- **Indonesian home page:** `src/pages/id/index.mdx` is the Bahasa Indonesia version, served at `/id/`.
-  `<LangSwitch current="en" />` / `<LangSwitch current="id" />` shows the links between the two. When you change
-  one page, change the other too.
-- **Styles:** the home page uses only `src/styles/home.css` (loaded by `src/layouts/HomeLayout.astro`),
-  and course pages use only `src/styles/course.css`. The blog keeps its own styles in `src/styles/`.
-- **A new course:** copy `src/content/teaching/math54-2027sp.md` to `src/content/teaching/<slug>.md`;
+- **Courses:** copy `src/content/teaching/math54-2027sp.md` to `src/content/teaching/<slug>.md`;
   it appears at `/<slug>/` and in the Teaching list on the home page. Course files (worksheets etc.)
   go in `public/<slug>/`.
 
