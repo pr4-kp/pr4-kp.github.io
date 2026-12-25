@@ -33,6 +33,8 @@ body {
     max-width: 600px;
     margin-left: auto;
     margin-right: auto;
+    padding-left: 3em;
+    padding-right: 3em;
     font-family: "Plus Jakarta Sans", sans-serif;
     font-weight: 400;
     color: var(--primary-text-color);
