@@ -1,7 +1,0 @@
----
-// A link to /cv.pdf that only shows up once public/cv.pdf exists.
-// Use it inline in index.mdx, e.g. "<CvLink /> · [GitHub](...)". Anything inside it becomes the link text.
-import fs from 'node:fs';
-const hasCv = fs.existsSync(new URL('../../../public/cv.pdf', import.meta.url));
----
-{hasCv && <><a href="/cv.pdf">{Astro.slots.has('default') ? <slot /> : 'CV'}</a> · </>}

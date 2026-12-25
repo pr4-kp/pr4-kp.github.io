@@ -8,14 +8,12 @@ lang: en
 
 import Papers from '../components/home/Papers.astro';
 import Teaching from '../components/home/Teaching.astro';
-import CvLink from '../components/home/CvLink.astro';
 import LangSwitch from '../components/home/LangSwitch.astro';
 
 {/*
   This is the home page (pr4-kp.github.io/). It's MDX: Markdown plus components.
   - <Papers /> shows the list from src/content/pages/research.md
   - <Teaching /> lists the course files in src/content/teaching/
-  - <CvLink /> links to /cv.pdf once public/cv.pdf exists
   - <LangSwitch /> links to the Indonesian version, src/pages/id/index.mdx (keep the two in step)
   Note: { and } start JavaScript in MDX, so write \{ and \} for literal braces (in math too).
 */}
@@ -26,7 +24,7 @@ import LangSwitch from '../components/home/LangSwitch.astro';
 
 PhD student, Department of Mathematics, [UC Berkeley](https://math.berkeley.edu/)
 
-<CvLink />[Blog](/blog/) · <a href="https://mathstodon.xyz/@pramana" rel="me">Mathstodon</a> · [GitHub](https://github.com/pr4-kp/) 
+[CV](/cv.pdf) · [Blog](/blog/) · <a href="https://mathstodon.xyz/@pramana" rel="me">Mathstodon</a> · [GitHub](https://github.com/pr4-kp/) 
 
 Email: `[lastname] [at] math [dot] berkeley [dot] edu`
 

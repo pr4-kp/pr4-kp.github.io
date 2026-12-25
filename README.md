@@ -38,9 +38,8 @@ npm run build    # writes the site to dist/
   `class="invert"` inverts the image in dark mode.
 
 - **Home page:** edit `src/pages/index.mdx` (Markdown plus components). `<Papers />` shows the list from
-  `src/content/pages/research.md` (also used for `/blog/research/`), `<Teaching />` lists the course files,
-  and `<CvLink />` links to `public/cv.pdf` once that file exists. In MDX, `{` and `}` start JavaScript,
-  so write `\{` and `\}` for literal braces, in math too.
+  `src/content/pages/research.md` (also used for `/blog/research/`), and `<Teaching />` lists the course files.
+  In MDX, `{` and `}` start JavaScript, so write `\{` and `\}` for literal braces, in math too.
 - **Courses:** copy `src/content/teaching/math54-2027sp.md` to `src/content/teaching/<slug>.md`;
   it appears at `/<slug>/` and in the Teaching list on the home page. Course files (worksheets etc.)
   go in `public/<slug>/`.
