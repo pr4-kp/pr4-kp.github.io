@@ -1,10 +1,6 @@
 /* Styles for the home page (src/pages/index.astro) only. Kept minimal on purpose. */
 
-/* Heading font: Comico by Indian Type Foundry, loaded from Fontshare (https://www.fontshare.com/fonts/comico).
-   Only a regular (400) weight exists. The @import has to stay at the top of this file. */
-@import url("https://api.fontshare.com/v2/css?f[]=comico@400&display=swap");
-
-/* Body font: Plus Jakarta Sans by Tokotype (SIL Open Font License, see public/fonts/plus-jakarta-sans/OFL.txt).
+/* Font: Plus Jakarta Sans by Tokotype (SIL Open Font License, see public/fonts/plus-jakarta-sans/OFL.txt).
    Variable fonts: any weight from 200 to 800. */
 @font-face {
     font-family: "Plus Jakarta Sans";
@@ -15,9 +11,12 @@
 }
 
 :root {
-    --primary-bg-color: #D2D5D9;
+    --primary-bg-color: #BFBFBF;
     --primary-text-color: #262522; /* blooming flower in Taipei */
     --hovercolor: #59343E;
+    --halftone-color: #bb42d926; /* the dots at the top of the page */
+    --halftone-height: 300px; /* also scales the dots */
+    --halftone-overlap: 100px; /* how far the dots reach down into the text; 0px = not at all */
 }
 
 @font-face {
@@ -35,6 +34,7 @@ body {
     margin-right: auto;
     padding-left: 3em;
     padding-right: 3em;
+    padding-top: calc(- var(--halftone-overlap) - 3em); /* where the text starts */
     font-family: "Plus Jakarta Sans", sans-serif;
     font-weight: 400;
     color: var(--primary-text-color);
@@ -60,9 +60,64 @@ a:hover,
     cursor: pointer;
     border-color: var(--hovercolor);
 }
+
+/* Halftone gradient across the top. public/img/halftone.svg is one column of dots, repeated sideways;
+   it is used as a mask, so the color comes from --halftone-color. */
+body::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--halftone-height);
+    background-color: var(--halftone-color);
+    -webkit-mask: url("/img/halftone.svg") repeat-x top center / auto 100%;
+    mask: url("/img/halftone.svg") repeat-x top center / auto 100%;
+    clip-path: inset(0 0 2px); /* hides a faint line browsers can draw at the bottom edge */
+}
+
 /* The flower photo next to the name (public/img/flower.jpg). */
 .name-flower {
     height: 1em; /* the font size of the name */
     width: auto;
     vertical-align: baseline; /* bottom of the photo sits on the bottom of the letters */
+}
+
+/* The Papers heading, which opens and closes the section. The triangle is the browser's own marker. */
+#research > summary {
+    margin: 1.25em 0;
+    list-style-position: outside; /* triangle hangs to the left, so the heading lines up with the others */
+    cursor: pointer;
+}
+
+#research:not([open]) > summary {
+    margin-bottom: 0; /* the next heading brings its own space */
+}
+
+#research > summary h2 {
+    display: inline;
+}
+
+/* modify the lists to have * for bullet points */
+ul {
+    list-style: none;
+    padding: 0px;
+}
+
+ul li {
+    padding-left: 1.2em; /* where the text starts, on every line */
+}
+
+ul li:before
+{
+    content: '\FF0A';
+    display: inline-block;
+    width: 1em;
+    margin: 0 0.1em 0 -1.1em;    /* hangs the * in the space left of the text */
+}
+
+/* Paper bullet points are indented */
+#research > ul {
+    margin-left: 2em; 
 }

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="432" viewBox="0 0 32 432">
+<circle cx="8" cy="0" r="17.60"/><circle cx="40" cy="0" r="17.60"/>
+<circle cx="-8" cy="16" r="17.07"/><circle cx="24" cy="16" r="17.07"/>
+<circle cx="8" cy="32" r="16.53"/><circle cx="40" cy="32" r="16.53"/>
+<circle cx="-8" cy="48" r="16.00"/><circle cx="24" cy="48" r="16.00"/>
+<circle cx="8" cy="64" r="15.41"/><circle cx="40" cy="64" r="15.41"/>
+<circle cx="-8" cy="80" r="14.83"/><circle cx="24" cy="80" r="14.83"/>
+<circle cx="8" cy="96" r="14.24"/><circle cx="40" cy="96" r="14.24"/>
+<circle cx="-8" cy="112" r="13.66"/><circle cx="24" cy="112" r="13.66"/>
+<circle cx="8" cy="128" r="13.07"/><circle cx="40" cy="128" r="13.07"/>
+<circle cx="-8" cy="144" r="12.48"/><circle cx="24" cy="144" r="12.48"/>
+<circle cx="8" cy="160" r="11.90"/><circle cx="40" cy="160" r="11.90"/>
+<circle cx="-8" cy="176" r="11.31"/><circle cx="24" cy="176" r="11.31"/>
+<circle cx="8" cy="192" r="10.46"/><circle cx="40" cy="192" r="10.46"/>
+<circle cx="-8" cy="208" r="9.60"/><circle cx="24" cy="208" r="9.60"/>
+<circle cx="8" cy="224" r="8.72"/><circle cx="40" cy="224" r="8.72"/>
+<circle cx="24" cy="240" r="7.84"/>
+<circle cx="8" cy="256" r="7.04"/>
+<circle cx="24" cy="272" r="6.24"/>
+<circle cx="8" cy="288" r="5.52"/>
+<circle cx="24" cy="304" r="4.80"/>
+<circle cx="8" cy="320" r="4.08"/>
+<circle cx="24" cy="336" r="3.36"/>
+<circle cx="8" cy="352" r="2.80"/>
+<circle cx="24" cy="368" r="2.24"/>
+<circle cx="8" cy="384" r="1.68"/>
+<circle cx="24" cy="400" r="1.12"/>
+<circle cx="8" cy="416" r="0.56"/>
+</svg>

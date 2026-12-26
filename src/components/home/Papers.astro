@@ -2,20 +2,22 @@
 // The papers list from src/content/pages/research.md (the same file as /blog/research/).
 // That file starts with its own "## Papers" heading; pass `title` to use a different
 // heading, e.g. <Papers title="Makalah" /> on the Indonesian page.
-import { getEntry, render } from 'astro:content';
-interface Props { title?: string }
-const { title } = Astro.props;
-const research = (await getEntry('pages', 'research'))!;
-const { Content } = await render(research);
-const withoutHeading = (research.rendered?.html ?? '').replace(/<h2[^>]*>[\s\S]*?<\/h2>/, '');
+import { getEntry } from "astro:content";
+interface Props {
+  title?: string;
+}
+const { title = "Papers (expand)" } = Astro.props;
+const research = (await getEntry("pages", "research"))!;
+// That file starts with its own "## Papers" heading; the one below replaces it.
+const list = (research.rendered?.html ?? "").replace(
+  /<h2[^>]*>[\s\S]*?<\/h2>/,
+  "",
+);
 ---
-<section id="research">
-  {title ? (
-    <>
-      <h2>{title}</h2>
-      <Fragment set:html={withoutHeading} />
-    </>
-  ) : (
-    <Content />
-  )}
-</section>
+
+<details id="research">
+  <summary>
+    <h2>{title}</h2>
+  </summary>
+  <Fragment set:html={list} />
+</details>
